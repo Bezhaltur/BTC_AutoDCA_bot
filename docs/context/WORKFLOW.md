@@ -1,33 +1,52 @@
-# Working agreement
+# Работа агентной команды
 
-[AGENTS.md](../../AGENTS.md) defines permissions and mandatory gates. Work in DEV.
-Read-only tasks stay read-only. Git writes, PR actions and deployment require
-the separate authorizations defined there. RUNTIME verification and production
-operations require separate scope.
+Полномочия определяет [AGENTS.md](../../AGENTS.md). Этот документ не расширяет их.
 
-## Review and release sequence
+## Роли и поток
 
-1. Scope one change and state measurable acceptance criteria. Capture Git
-   identity, existing changes and the exact baseline.
-2. Gather read-only evidence. Record verified findings, hypotheses and unknowns
-   separately. Implement an authorized change in isolation from unrelated work.
-3. Report the file list, test commands and results, behavior changes, remaining
-   risks and rollback constraints. For financial work include fresh and resume,
-   prepared COMMIT to broadcast, RPC retry, late receipts and restart.
-4. An authorized draft PR can collect CI evidence. Before marking it
-   `READY FOR HUMAN REVIEW`, require green CI on the exact head and an
-   independent read-only review of that diff with no unresolved blockers.
-   Repeat review after relevant changes.
-5. A human maintainer approves merge. Any PROD rollout requires separate human
-   approval. Record merge, deployment and runtime verification as separate
-   events with their own evidence.
-6. At the end of each authorized stage, update [STATUS](STATUS.md) with the
-   outcome and evidence and [HANDOFF](HANDOFF.md) with one next action.
-   Update [DECISIONS](DECISIONS.md) when a decision is added or changes.
+Owner утверждает продукт, существенную архитектуру и security-sensitive решения, проверяет демонстрации, разрешает Git/release в соответствии с политикой. Coordinator (ChatGPT) ведёт единый backlog, зависимости, scope, критерии, ACCEPT/REJECT и handoff; не повторяет независимое ревью. Architect/Analyst и Designer исследуют контракты и UX по необходимости; Researcher — стратегии; CODER — реализация и тесты; независимый REVIEWER — проверка exact candidate без исправления; QA/Integration — сквозные сценарии и совместимость. Специализации не означают постоянно работающие агенты. Разные сессии обязательны там, где требуется независимость.
 
-## Context validation
+Задача (ID, baseline, scope, критерии и полномочия) → ограниченная read-only reconciliation в начале новой сессии (reuse актуальных доказательств) → необходимое исследование → CODER → тесты → review по нормативной матрице ниже → human security review где применимо → Coordinator ACCEPT/REJECT → разрешённые Git/PR → CI exact head → authorized merge → отдельно authorized deployment → отдельно authorized runtime verification. Ранний Draft PR только с разрешения, gates не пропускать. Допустимые предварительные commit/push/PR не означают ACCEPT и не снимают gates. Существующий issue/template и PR используются как очередь/запись исполнения, но не как разрешение. При REJECT — минимальная корректировка с группировкой находок; существенно изменённая версия — новый независимый review, если он обязателен; уточнение — прежняя сессия. При повторном системном дефекте пересмотреть категорию. PLATFORM_BLOCKED — STOP без обхода и автоматического retry; другие разрешённые задачи продолжаются.
 
-A mandatory context CI check on pull requests is planned. The current CI
-runs pytest and compiles `bot.py`. Until the context check exists, review
-document completeness, links and consistency manually and report any gaps.
-[CI definition](../../.github/workflows/ci.yml) · [Automation backlog](BACKLOG.md)
+## Автоматизация — целевое состояние, не текущие возможности
+
+Оркестратор передаёт задачи, точные кандидаты, тесты, отчёты, статусы и bounded corrective loop; ведёт очередь зависимостей. Владелец получает пакет решения/демонстрацию вместо копирования промптов. Coordinator контролирует согласованность контрактов. Критическая приёмка не автоматизируется по отчёту одного агента. Реальные полномочия инструмента проверяются до запуска. Использовать GitHub issues/PR/CI и готовые локальные средства через Plus, без новых API-расходов. Cezar v0.20.0 — предварительный кандидат: [релиз](https://github.com/open-mercato/cezar/releases/tag/v0.20.0), [reference](https://github.com/open-mercato/cezar/blob/v0.20.0/docs/reference.md). Риски: default auto Codex full-access/never, turn-end commits, restart resume, worktrees не граница. Реальные агенты и изоляция не подтверждены. Один ограниченный нефинансовый pilot после авторизации/security review; если требует сложного адаптера — NO-GO. Orca резервный кандидат; не повторять широкий поиск без конкретного пробела. Не развивать замороженный R2.
+
+## Нормативная матрица D-02 — полномочия, риск и gates
+
+Пока v4 и D-02 не приняты явно после независимого ревью, human security review и разрешения adoption blockers, действуют прежние AGENTS/v3: независимый REVIEWER для всех изменений и отдельное явное разрешение каждой Git-операции. Ниже — целевая политика после принятия; не является текущей авторизацией. Координатор определяет или подтверждает риск до реализации; при неопределённости — более строгая категория. При изменении риска или scope остановить затронутую работу до пересогласования.
+
+| Риск | Примеры | Обязательная последовательность после принятия |
+|---|---|---|
+| LOW | Mock UI, обычные документы без влияния на финансы, доступ и правила | CODER → применимые тесты → REVIEWER при требовании координатора → ACCEPT |
+| MEDIUM | API/data/integration без критического влияния | CODER → тесты → независимый REVIEWER → ACCEPT |
+| HIGH | Средства, авторизация, recovery, secrets, production, финансовые контракты, AGENTS/CI/permissions/dependencies | CODER → критические доказательства → независимый REVIEWER → human security review где применимо → ACCEPT |
+
+Human security review обязателен для AGENTS, CI, прав, branch protection, установки зависимостей; финансовые gates сохраняются. Изоляция production secrets обязательна при любом риске. Ни CODER, ни оркестратор не принимают свой результат самостоятельно.
+
+| Операция | После принятия D-02 |
+|---|---|
+| Изменение файлов, локальные тесты | Только в явно разрешённой задаче |
+| Commit в feature branch | Может быть заранее явно включён в авторизацию задачи |
+| Push, создание/изменение PR | Каждая операция должна быть явно включена в авторизацию задачи либо отдельно разрешена |
+| Финансовая реализация | Отдельный явный scope и разрешение |
+| Расширение scope, destructive Git (включая force-push), merge, deployment, runtime access/evidence, реальные финансовые действия | Отдельное явное разрешение; не входят в bounded task grant |
+| Изменение полномочий, CI, branch protection, установка зависимостей | Отдельное разрешение и human security review |
+
+Авторизация задачи перечисляет ID, baseline, ветку, scope, разрешённые операции и входы, предел исправлений и STOP; не расширяется агентом. Выделенная feature branch и Draft PR — стандарт для публикации; ранний Draft PR — только явно разрешённый. Независимый review (если требуется) и ACCEPT до PR по умолчанию. GitHub issue — предпочтительная очередь; после принятия D-02 иной явный task ID со scope и критериями допустим, до принятия сохраняется прежнее правило issue. Запрещены commit в main и обход checks.
+
+READY FOR HUMAN REVIEW — только после требуемого по действующей политике review без unresolved blockers, явного ACCEPT координатора, CI success на точном PR head и описания финансового/deployment impact. Если критерии не выполнены, статус BLOCKED с перечнем недостающих доказательств (PLATFORM_BLOCKED отдельно). Human maintainer approval и разрешение владельца на merge обязательны. Deployment и доступ к runtime evidence/verification отдельно разрешаются, одно не подразумевает другое.
+
+## Координация потоков
+
+Шесть рабочих направлений: Financial Safety, UI & Mini App, DCA Research, Development Automation, Context Management и Isolated Codex Environment. Последнее — обслуживающая инфраструктура, не продуктовый поток. Application/Analytics задачи — части общего roadmap, не обязательные новые чаты. Параллельность означает независимые задачи и согласованные ownership файлов, не доказанную возможность одновременных запусков одного launcher. Сохранять действующие locks, profiles и session separation. До запуска проверить разрешённые входы, роль, сеть и доступ; команды — из принятой документации среды. Не повторять Mac sandbox запуск без устранения ограничения.
+
+Контрактная задача связывает Product ID, владельца/потребителей, версию и acceptance tests. Изменение контракта: остановить конфликтующую интеграцию, оценить affected tasks, согласовать минимальный diff, известить затронутых агентов, обновить STATUS/HANDOFF/DECISIONS/BACKLOG по назначению. Координатор принимает совместимость, QA проверяет сквозные сценарии; не допускается самостоятельная замена frozen specification.
+
+Использовать общие файлы как источник истины; handoff только при смене ответственного/контекста или существенной зависимости. При переходе на новый чат передать цель/роль, baseline, принятые решения, scope, принятый и текущий кандидат, defects/blockers, evidence/pins, verdict, next action, permissions/restrictions, модель/среду/каталог. Не требовать отдельного handoff для каждого мелкого действия. История чатов не синхронизируется автоматически.
+
+## Отчёт и контекст
+
+Один отчёт: task ID, baseline, changed files, фактически выполненные команды и наблюдаемые PASS/FAIL/SKIP с ограничениями, findings с конкретным доказательством/NOT_PROVEN, verdict, next action. Для некритических задач достаточно идентификатора baseline, diff и применимых тестов; не создавать отдельные манифесты без необходимости. Критический отчёт дополнить manifests/SHA-256, exact diff, controls, independent reproduction, preservation, scope и rollback. Не повторять доказанные проверки. Обновлять STATUS/HANDOFF только на существенных переходах, DECISIONS при решении, BACKLOG при изменении задачи. Синхронизация общих контрактов обязательна до интеграции; изменения контракта доводить до владельцев потребляющих компонентов.
+
+Gate records: ACCEPT — точный идентификатор кандидата/diff, результат обязательных тестов и review, применимые security approvals, явное решение координатора; merge — идентичность принятого и опубликованного содержимого, PR head/CI, разрешение и merge SHA; deployment — разрешение, точный release artifact/ref и наблюдаемый результат; runtime verification — отдельное разрешение, идентичность проверяемого runtime, фактические команды/наблюдения, вывод и ограничения. Отдельно фиксировать недостающие evidence; важные временные артефакты своевременно сохранять в разрешённом архиве. Для некритических задач не требовать отдельного manifest без основания.

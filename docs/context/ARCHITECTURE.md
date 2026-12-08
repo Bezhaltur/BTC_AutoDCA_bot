@@ -1,58 +1,23 @@
-# Architecture and safety invariants
+# Архитектура
 
-## Verified baseline
+## Опубликованная реализация
 
-The merged baseline has SQLite-backed plans and persisted confirmations with
-restart recovery. It uses a durable gate before FixedFloat create, shared
-fresh-order execution and existing-order reconciliation, periodic receipt
-checks and proof-based handling of definitive reverts.
-[Bot entrypoint and execution code](../../bot.py) ·
-[Confirmation regressions](../../tests/test_confirmation_flow.py) ·
-[Revert regressions](../../tests/test_new_transfer_reverts.py)
+На проверенном main от 08.12.2026 (`cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0`) Python-приложение содержит `bot.py` (Telegram, планировщик, orchestration, SQLite), `auto_send.py`, `erc20.py`, `wallet.py`, `networks.py`. Реализованы планы, подтверждения, ручное/автоматическое финансирование, создание ордеров FixedFloat, reconciliation, проверки receipts и история. Сети Arbitrum/BSC/Polygon настроены в коде; фактическая доступность провайдера отдельно проверяется. Mini App в main отсутствует. Это инвентаризация исходников, не доказательство безопасности или deployment.
 
-Startup recovery in main can take two paths with different effects:
+Текущий `/setdca` использует интервалы 12/24/168/720 часов; 720 часов не эквивалентны календарному месяцу. `/history` показывает последние 10 операций и использует в том числе адрес из связанного плана; корректность при изменении/удалении требует проверки. Текущий main содержит recovery, способный при условиях возобновлять transfer/rebroadcast; ограничения Stage 27 нельзя считать реализованными.
 
-- It can resume a transfer from persisted exact payment intent when the saved
-  state and recovery checks permit it. This path may continue the transfer
-  flow, including after a confirmed approval and a successful transfer claim.
-  [Resume from persisted intent](../../bot.py#L2848-L2920)
-- If the on-chain lookup returns pending and saved raw transaction bytes are
-  available, recovery can rebroadcast those bytes. This occurs in the plan
-  reconciliation path and can also occur for historical rows without a plan.
-  [Plan-bound rebroadcast](../../bot.py#L2970-L2981) ·
-  [Historical rebroadcast](../../bot.py#L3075-L3079)
+Исторические acceptance criteria Round 3: persisted ownership/payment intent; prepared COMMIT до broadcast и защита права исполнения на фактической границе; не более одного эффективного transfer на авторизованный intent; разрешённый retry только согласно принятой политике с неизменными committed bytes/nonce и revalidation; stale-result guard; сохранение evidence при ambiguous send; fresh/resume parity, cancellation/restart/slow RPC/concurrent writers. Это обзор исходных требований, не реконструкция позднейшей спецификации. Полные исходные acceptance criteria, ссылки на код и ограничения recovery сохранены без изменения в [документации baseline](https://github.com/Bezhaltur/BTC_AutoDCA_bot/blob/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0/docs/context/ARCHITECTURE.md). Они не отменены этим обзором; согласование с позднейшими принятыми спецификациями необходимо до финансовых изменений.
 
-These paths describe main. The proposed Stage 27 restrictions on restart
-and rebroadcast still require implementation and verification.
+Дополнительные сохранённые требования DEV/C1 (в применимом scope, под приоритетом аутентифицированных принятых нормативных спецификаций): revert не выполняет и не авторизует send; SQLite atomicity не делает внешний broadcast атомарным и не отменяет отправленный запрос; неопределённый результат FixedFloat create, в том числе persistence failure, классифицируется и восстанавливается по durable evidence, без слепого повторения внешнего действия. Это требования, а не утверждение реализации. При конфликте — STOP затронутой работы.
 
-## Required Round 3 behavior
+Исторические карты `.planning/codebase/` — справочные и датированные, не нормативные контракты. При финансовых исправлениях сохранять ранее выявленные категории FixedFloat failure, startup preflight, revert parity и generic send outcomes как предмет адресной сверки с owning issues и актуальными принятыми решениями, не как доказанные текущие дефекты.
 
-These are acceptance criteria for the proposed correction. See [STATUS](STATUS.md)
-for the evidence and current blockers.
+## Целевая архитектура — PROPOSED
 
-1. Bind the authorized attempt to persisted ownership and payment evidence,
-   including the order and token, user, recipient, funding account, network and exact
-   amount. Loss of that right prevents nonce lookup, build and signing.
-2. Commit the signed bytes, hash and nonce before broadcast. Protect the
-   ownership check through the actual RPC POST, including the interval
-   after prepared COMMIT. A writer that commits a conflicting change first
-   must prevent the stale attempt from sending.
-3. Allow at most one effective transfer per authorized intent. A permitted
-   retry revalidates ownership for each actual RPC POST and uses the same
-   committed bytes and nonce. Transport retries must respect the same rule.
-4. Apply success or revert only when the pre-RPC snapshot still matches.
-   A stale result cannot change transfer evidence, state or schedule, release
-   the active-order gate or authorize a notification.
-5. Preserve evidence and the active-order gate on ambiguous send. Recover
-   through receipt observation or explicit manual resolution. Restart must not
-   authorize a new transfer or rebroadcast an interrupted Stage 27 attempt.
-   SQLite cannot retract a request already submitted to an RPC node.
-6. Apply the same guarantees to fresh and resumed execution. Prove both using
-   deterministic races, isolated SQLite, fake signing and fake RPC. Include
-   worker cancellation, process restart and bounded contention when a
-   concurrent writer or a slow RPC delays progress.
+Telegram adapter и Mini App → общие Application Services/API → управление планами, расписания и авторизация → финансовое исполнение и учёт → provider/wallet/network adapters, persistence. История и аналитика читают авторитетные финансовые записи; уведомления отражают подтверждённые состояния и настраиваемые рыночные сигналы. Ценовые правила и предложения не дают финансовой авторизации; принятие предложения проходит общий AUTH, изменение расписания/бюджета требует согласованного контракта. Интерфейсы не инициируют обходные операции и не дублируют финансовую логику. Выделять модули постепенно; не вводить микросервисы или новый storage без обоснования. HTTPS, Telegram identity, доступность self-hosted приложения и границы доверия требуют отдельного согласования до подключения реального backend.
 
-The architecture proposal uses a persisted attempt identity, SQLite write
-serialization at the protected boundaries and conditional application of
-receipts. Its safety and latency still need implementation evidence.
-[Open work](BACKLOG.md) · [Decision status](DECISIONS.md)
+## Неизменяемые требования безопасности
+
+Обзор, не нормативная реконструкция: максимум один credit на разрешённую попытку; одноразовый grant; глобальная уникальность BTC outpoint включая историю; единственный авторизованный FinancialAuthority writer; ownership/fencing, атомарность, CLOSED startup и fail-closed recovery; неизвестный COMMIT не разрешает автоматический повтор credit; точная проверка COR/SQLite post-state, свежесть source frontier и уникальность первой адресной доставки. Не ослаблять авторизацию, intent, prepared-persistence/broadcast protections, обработку поздних receipts и неоднозначных операций. Доказательства fresh/resume, concurrency, restart и negative controls — по применимым принятым спецификациям. Не восстанавливать отсутствующие нормативные документы по памяти. Нельзя считать эту схему заменой A1-R4 C2 или разрешением реализации.
+
+[Контракты](CONTRACTS.md) · [Состояние](STATUS.md)

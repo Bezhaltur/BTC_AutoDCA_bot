@@ -1,72 +1,57 @@
-# Status snapshot
+# Состояние проекта — 2026-12-08
 
-Verified on 2026-11-06. **Stage 27 Round 3 — BLOCKED.**
+Кандидат сводки: GitHub непосредственно проверен при подготовке исходного кандидата 08.12.2026; corrective review не проверял внешний GitHub; DEV и частные артефакты — по предоставленным отчётам, не повторно проверены. Не смешивать состояние разработки, merge, deployment и runtime.
 
-## GitHub, DEV and RUNTIME
+## Baselines
 
-- **GitHub main and DEV HEAD** were verified at
-  `25a50ac10b23742e202b543db893b3056a92b038`, the merge of PR #26.
-  [GitHub baseline](https://github.com/Bezhaltur/BTC_AutoDCA_bot/commit/25a50ac10b23742e202b543db893b3056a92b038)
-- **DEV** contains uncommitted Stage 27 changes in `bot.py` and four tracked
-  tests, plus the untracked `tests/test_generic_send_outcomes.py` and
-  `tests/test_stage27_round3_safety.py`. The documentation branch excludes that
-  financial diff and those tests.
-- **RUNTIME** was observed at the same tracked SHA on disk in the read-only
-  inventory. The inventory identified its LaunchAgent and its own SQLite.
-  Disk SHA and process identity establish different facts. Loaded Python
-  source bytes and end-to-end behavior of this release were not independently
-  attested by that inventory.
-- **Draft PR #27** is the workflow and guardrails PR. The published head
-  `3ecb604b1daa0c82722b65a2341b399fc11f1875` has a green CI run. The corrected
-  documentation diff is local and has no CI result of its own.
-  [Draft PR #27](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/27) ·
-  [CI run](https://github.com/Bezhaltur/BTC_AutoDCA_bot/actions/runs/42255560264)
+| Поверхность | Состояние | Доказательство |
+|---|---|---|
+| GitHub main | `cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0` | [main](https://github.com/Bezhaltur/BTC_AutoDCA_bot/commit/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0), [CI success](https://github.com/Bezhaltur/BTC_AutoDCA_bot/actions/runs/47182069911) |
+| PR #27 / #29 | MERGED | [#27](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/27), [#29](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/29) |
+| DEV | Отчёт Alignment 01: HEAD `25a50ac10b23742e202b543db893b3056a92b038`, dirty, отстаёт на 7 коммитов | [Сравнение GitHub](https://github.com/Bezhaltur/BTC_AutoDCA_bot/compare/25a50ac10b23742e202b543db893b3056a92b038...cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0); 12 добавленных файлов документации/автоматизации, нет изменений кода бота между SHA |
+| RUNTIME | Текущие disk HEAD, загруженный код и behavior NOT_PROVEN | Исторические сведения в [STATUS 06.11](https://github.com/Bezhaltur/BTC_AutoDCA_bot/blob/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0/docs/context/STATUS.md) |
 
-## Stage 27 evidence
+DEV содержит локальные финансовые изменения, `AGENTS.md`, `docs/` и `autodca-codex-context/` по отчёту; восемь локальных документов из ограниченного экспорта 08.12 прочитаны; побайтно совпадают с восемью сохранёнными исходными файлами C1. Содержимое прочих локальных материалов, включая `autodca-codex-context/`, не установлено. Второй worktree имеет недоступную Git-привязку. Не делать pull/reset/clean или перезаписывать файлы до согласования. Контекст GitHub последний раз менялся 06.11.2026 ([commit](https://github.com/Bezhaltur/BTC_AutoDCA_bot/commit/8ad07f1da79072c6b821f9c002ccdb1a64831d51)).
 
-### Retained pytest evidence
+## Направления
 
-Both runs were recorded on 2026-11-06 (Europe/Moscow) using Python 3.9.6 from
-the DEV virtual environment and isolated snapshots. The commands below are
-from the recorded run, with `python` denoting that interpreter.
+Источник: сверка GitHub 08.12, отчёт Alignment 01, экспорт контекста от 08.12 (финансовый handoff 04.12 и UI handoff 03.12), более поздний handoff Automation 08.12. Статусы локальных артефактов — сообщённые результаты, не новая независимая проверка. Доказательства прежних кандидатов и pins остаются во внутреннем архиве.
 
-| Snapshot and working directory | Command | Result | Primary log |
-| --- | --- | --- | --- |
-| Archive of `25a50ac10b23742e202b543db893b3056a92b038` in `/tmp/dca-reconcile.DXLd6R` | `python -B -m pytest tests -q -p no:cacheprovider --tb=short` | **664 passed** | `/tmp/dca-reconcile.DXLd6R/pytest-head.log` |
-| DEV Python sources and tests copied from the worktree at `25a50ac10b23742e202b543db893b3056a92b038`, including uncommitted Stage 27, in `/tmp/dca-reconcile.DXLd6R/current` | `python -B -m pytest -q -p no:cacheprovider --tb=short` | **894 passed, 26 failed** | `/tmp/dca-reconcile.DXLd6R/current/pytest-report.log` |
+| Направление | Статус | Граница доказательства / следующий шаг |
+|---|---|---|
+| Product Definition | 9 решений APPROVED | DECISIONS; детальные критерии PRODUCT — кандидат |
+| Architecture Alignment 01 | PARTIAL | Агент остановился: локальная среда не гарантирует конфиденциальность; итоговая совместимость NOT_PROVEN. Это не cyber platform block. |
+| Financial Safety Stage 27 Round 3 | BLOCKED | Remaining assessment — PLATFORM_BLOCKED; общий этап и production не приняты. Детализация ниже. |
+| Context Management Candidate 1 | READY_FOR_INDEPENDENT_REVIEW / PLATFORM_BLOCKED (reported) | Подготовлен в отдельном checkout по отчёту CODER; reviewer остановился до чтения из-за Mac sandbox, не подтверждён технический дефект документации. Не REJECT и не ACCEPT; полный diff и восемь файлов теперь получены; SHA-256 всех восьми файлов и ранее зафиксированные pins diff/manifest совпали. Это проверка идентичности, не независимое ревью C1. |
+| Context Management Candidate 2 | PROPOSED ONLY | Не создан; отдельную параллельную редакцию не развивать. |
+| Context v4 | REVIEW REJECT / CORRECTIVE 01 PENDING REVIEW / NOT ACCEPTED | Сведены доступные источники и добавлены согласованные P-14/P-15 и направление упрощения; локальные восемь документов и C1 сверены; точный Bootstrap 2H delta остаётся NOT_PROVEN. Полученный Automation AGENTS совпадает с опубликованным PR27; не считать неизвестную поправку отменённой. Независимое ревью известного scope возможно, окончательная замена политики остаётся gated. |
+| UI Stage 01 | ACCEPT (исследовательский отчёт координатором) | Не независимая приёмка реализации |
+| UI Stage 01.5 | Частичное определение; 9 продуктовых решений позднее утверждены | Сверить scope с существующими UI-артефактами |
+| UI Stage 02 | NEXT — User Journey Specification | Сначала сценарии, затем information architecture/design/prototype; mock/synthetic реализация по отдельному разрешению и изоляции. Dedicated branch, implementation и integration не подтверждены. |
+| Isolated Codex Environment / launcher | ACCEPT по предыдущим отчётам | Не новая проверка среды; не изменять без основания |
+| Automation MVP01 receipts / adapter Corrective01 | bounded synthetic ACCEPT по handoff | Не production readiness |
+| Automation Live A Corrective01 | display-only ACCEPT по handoff | Не полномочия исполнения |
+| Launcher Evidence Handoff R2 | PLATFORM_BLOCKED, FROZEN | CODER 34/34 и 17/17 controls; REVIEWER подтвердил 14 файлов и 3 patches, прерван; ACCEPT не выдан, installation NO-GO, archive NOT_PROVEN |
+| GitHub keyless pilot | MERGED | PR #29; CI main PASS. Hosted dispatch/negative-control verification, итоговая acceptance и human security review NOT_PROVEN; не фактическая оркестрация Codex. |
+| Ready-made orchestration | NOT_PROVEN | Cezar кандидат; несовместимости/риски в WORKFLOW |
+| DCA Research | Независимое направление | Результат исследований не подтверждён; уточнить требования календаря |
+| Release | NO-GO | Не доказана готовность финансовой интеграции |
 
-The clean archive's 43 tracked files were checked against Git blobs. The
-DEV snapshot's 28 Python files match DEV byte for byte at corrective review.
-Its manifest SHA-256 is
-`5b41c2f42083f47dcb2bb7e6648182fb786e5d28de92c03902b2948361acb07e`.
-The manifest uses sorted relative paths for root and test-tree Python files,
-with each line formatted as `<file SHA-256>  <relative path>` followed by a newline.
-These logs are local and temporary. The corrective documentation round
-inspected the retained evidence without rerunning pytest.
+## Финансовая детализация (handoff 04.12; не новая приёмка)
 
-### Static inventory and observed failures
+| Артефакт / этап | Статус и граница |
+|---|---|
+| Synthetic FinancialAuthority | ACCEPT |
+| Frozen SQL v4 | CONFIRMED_INCOMPATIBLE |
+| Journal-first S4 V1 | Previously ACCEPT; исходный пятифайловый package не восстановлен |
+| A1-R4 C2 | ACCEPT |
+| Corrective 01 / R1.2 | ACCEPT_LBOOT |
+| Corrective 02 Phase B первый кандидат | REJECT (два H12); исторический результат, не статус R2 |
+| Corrective 02 Phase B Revision 2 | ACCEPT от 04.12, только authenticated synthetic scope; 116 PASS / 0 FAIL / 0 SKIP; per-case повтор всех 116, 8 reviewer positive controls, 2 expected failures прежнего кандидата; exact inventory/frozen preservation и archive integrity PASS по handoff |
+| Remaining Conformance Assessment | Первоначально INSUFFICIENT_EVIDENCE (S4 V1 отсутствует); dependency-bounded revision PLATFORM_BLOCKED |
+| Corrective 03 | Scope NOT_ESTABLISHED, реализации не разрешено |
+| Stage 27 Round 3 / production | BLOCKED / NOT AUTHORIZED |
 
-Static inspection of the parameterization in
-`tests/test_stage27_round3_safety.py` identifies 26 cases across four groups,
-each covering `fresh` and `resume`. Separately, the retained DEV pytest log
-records 26 failures and names all 26 of those cases.
+H12 исправлены в R2; Durable signing, H10 Fresh ACK и прочие доказанные свойства сохранены в рассмотренном scope по handoff. Не переоткрывать R2 без новых противоречащих доказательств. Первоначальный R1 report (15 исторических findings) недоступен; число и список текущих остаточных findings NOT_PROVEN, не «12». Cross-DB joint-write atomicity, physical power-loss durability, live replacement/restore, external source fencing, independent service behavior NOT_PROVEN; S1–S11/C2 activation blockers остаются. Не считать bounded synthetic ACCEPT доказательством production safety. Точные частные pins/отчёты и ограничения — во внутреннем handoff 04.12; не публиковать.
 
-| Race group | Static cases | Logged failures |
-| --- | ---: | ---: |
-| Stale attempt starts preparation | 10 | 10 |
-| Ownership or completion changes after prepared COMMIT and before broadcast | 4 | 4 |
-| Late success changes newer evidence or terminal state | 6 | 6 |
-| Immediate revert uses evidence captured after RPC | 6 | 6 |
-
-Ownership loss between an ambiguous first send and RPC retry is an additional
-coverage gap outside the 26 cases. Review both application and transport
-retries. The Round 3 architecture is proposed. Its implementation, full Python
-3.11 verification and independent review remain open. The workflow CI uses
-Python 3.11. [Safety criteria](ARCHITECTURE.md) · [CI definition](../../.github/workflows/ci.yml)
-
-## Historical reports
-
-The 2026-09-22 report about deployed and runtime-verified PR #24 and the
-2026-10-14 report of Stage 27 review readiness are historical reports.
-Use the verified evidence above for current status. Record CI, independent
-review, merge, deployment and runtime verification separately.
+Исторические результаты 664 passed; DEV 894 passed/26 failed от 06.11, четыре группы race cases и пробел retry сохраняются в [исходном STATUS](https://github.com/Bezhaltur/BTC_AutoDCA_bot/blob/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0/docs/context/STATUS.md); это не новые запуски; первичные временные логи были недоступны на момент C1 reconciliation. Частные хеши, пути, диагностические thread IDs и evidence хранить в авторизованном реестре вне публичной документации. Точные актуальные данные не реконструировать из обзора.
