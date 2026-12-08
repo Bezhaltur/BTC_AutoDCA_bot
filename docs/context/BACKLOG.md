@@ -1,31 +1,24 @@
-# Backlog
+# Единый roadmap и задачи
 
-## P0 — Stage 27 Round 3 safety closure
+Это предлагаемый порядок работы, не разрешение на исполнение. Статусы — в [STATUS](STATUS.md), требования — [PRODUCT](PRODUCT.md), контракты — [CONTRACTS](CONTRACTS.md). Не использовать номер финансового этапа как прогресс всего продукта.
 
-**BLOCKED.** The initial reconciliation and the 26 existing failing cases are
-recorded in [STATUS](STATUS.md). After implementation is authorized:
+| ID | Задача и результат | Зависимости / критерий | Роль |
+|---|---|---|---|
+| CTX-01 | Один контекст v4: C1 и восемь локальных документов сверены; review исходного v4 REJECT; Corrective 01 и независимое повторное review известного scope, Bootstrap 2H delta или отдельное разрешённое разрешение конфликта до замены политики | Не повторять общую инвентаризацию; сохранить локальные решения; independent review + human security review AGENTS/полномочий, owner acceptance | Coordinator, Analyst, Reviewer |
+| ARCH-01 | Карта функций и минимальные контракты | P-01…15 покрыты; текущие vs целевые свойства; финансовая совместимость явно подтверждена или NOT_PROVEN | Architect |
+| UI-02 | User Journey Specification → information architecture → design/prototype → разрешённая mock реализация | Утверждённое разделение UI, референс как guidance, existing/mock/backend-dependent сценарии; без финансового backend | Designer, Coder, QA |
+| HOST-01 | Выбор модели self-hosted Mini App | Проверка доступа с телефона, HTTPS, identity, trust и сложности установки; без реальных секретов | Architect |
+| DCA-01 | Календарное/интервальное расписание; требования исторического симулятора | SCHEDULE, DST, месяц, пропуски; авторизованный датасет, воспроизводимая методология, equal-budget, разные даты старта, цены/fees; синтетические сценарии; не расширяет финансовые полномочия | Researcher/Coder |
+| ALERT-01 | Настраиваемые ценовые уведомления и предложения досрочной покупки | P-14/P-15; MARKET/ALERTS/EVENTS; mock UI и правила независимо, исполнение только после AUTH/SCHEDULE и решения о бюджете; stale/duplicate/expiry tests | Researcher, Designer, Coder, QA |
+| APP-01 | Общие операции управления планами | PLAN, AUTH, IDENTITY; версия, pause/edit/delete; интеграция с финансовой частью только после разрешения | Coder, Reviewer |
+| ACC-01 | Модель истории и аналитики | ACCOUNTING, MARKET; источники затрат/fees, неполные данные, корректная миграция, без дублирования credit; mock-работа независима | Architect, Coder, QA |
+| FIN-27 | Stage 27: сохранить принятый Corrective 02 R2 и остановленную Remaining Conformance Assessment | Не возобновлять заблокированное; S4 V1/R1 original и residual scope не восстановлены; Corrective 03 не разрешён; operational activation отдельно | Financial Coder/Reviewer |
+| AUTO-01 | Готовый агентный workflow | Один разрешённый нефинансовый pilot, Plus, нет API-расходов, tests/review/human gate, без запрещённых действий. Не блокирует UI | Automation specialist |
+| INT-01 | Интеграция вертикального среза | Общие контракты и независимо принятые кандидаты; synthetic end-to-end от плана до истории | QA/Integration |
+| REL-01 | Первый полноценный релиз | P-01…15, финансовая приёмка, CI, установка, миграция, пользовательская проверка, разрешённые merge/deployment/runtime verification | Coordinator, Owner |
 
-1. Close all four reproduced race groups in `fresh` and `resume`.
-2. Add a deterministic case where ownership changes after an ambiguous first
-   POST and before retry. Assert no second POST and no additional nonce lookup
-   or signing. Cover hidden transport retries and a control case that retries
-   the identical committed bytes while ownership remains valid.
-3. Prove the guard under concurrent SQLite writers, cancellation and restart.
-   Check recovery evidence and the time the guard holds under slow RPC.
-4. Pass all 26 existing cases, the added regressions and the full Python 3.11
-   suite. Obtain independent review on the exact diff and record release
-   evidence through [WORKFLOW](WORKFLOW.md).
+Порядок: CTX-01 и ARCH-01; UI-02 (mock) и DCA-01 (исследование) могут идти в рамках уже разрешённого scope. HOST-01 и AUTO-01 ограничены конкретными практическими вопросами и идут параллельно. APP-01/ACC-01 — после применимых контрактов; финансовую интеграцию и релиз не разблокировать за счёт mock. ALERT-01 проектируется параллельно с UI-02 и DCA-01; автоматическое исполнение по ценовым сигналам не входит в задачу. Дополнительные активы, провайдеры, автоматические адаптивные стратегии — после релиза. Цели накоплений и симулятор сохраняются в roadmap, сроки уточняются; RU/EN и два графика учитывать в UI с начала проектирования.
 
-## Documentation automation — planned
+Существующий Stage 27 backlog: [исходный BACKLOG](https://github.com/Bezhaltur/BTC_AutoDCA_bot/blob/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0/docs/context/BACKLOG.md). Сохраняет четыре группы race regressions, retry gap, cancellation/restart/contended SQLite и полное ревью. Сопоставить с позднейшими принятыми решениями, не возобновлять заблокированные проверки. Обязательный context CI check ранее планировался, не реализован; критерии: обязательные документы, относительные ссылки и evidence-backed STATUS/HANDOFF updates; не делать отдельным блокером разработки. Любые изменения CI — отдельное разрешение и human security review.
 
-Add a **required context CI check for pull requests** as a separately approved
-automation change. The check should validate the eight expected paths,
-relative links and evidence-backed STATUS/HANDOFF updates for completed stages.
-The check and its required status are not implemented. Any workflow or
-required-check setting change follows the approvals in [AGENTS.md](../../AGENTS.md).
-
-## Later work
-
-- Reconcile any remaining findings against their owning issue and current code.
-- Revisit Telegram management and UI after the execution safety gates close.
-  Strategy scheduling research is a separate product task.
+Ручная разовая покупка вне расписания — отдельная продуктовая возможность с открытым сроком релиза; уточнить в ARCH-01 без разрешения финансовой реализации.

@@ -1,56 +1,29 @@
-# AutoDCA agent operating rules
+# AutoDCA — правила агентов (кандидат v4)
 
-This repository handles real cryptocurrency transactions. Treat every code change as potentially financial-impacting.
+Статус: PROPOSED. Не является разрешением на изменение действующих полномочий до утверждения владельцем и human security review.
 
-## Start in DEV
+## Начало задачи
 
-Confirm the repository, branch, HEAD, remotes and working-tree status before editing.
-Read [PROJECT](docs/context/PROJECT.md), [STATUS](docs/context/STATUS.md),
-[ARCHITECTURE](docs/context/ARCHITECTURE.md), [WORKFLOW](docs/context/WORKFLOW.md),
-[BACKLOG](docs/context/BACKLOG.md), [DECISIONS](docs/context/DECISIONS.md) and
-[HANDOFF](docs/context/HANDOFF.md). If a context file is unavailable, record the gap.
-Start new sessions with read-only reconciliation. Distinguish current evidence,
-historical reports and unknowns. Check GitHub for merged state and use separately
-authorized runtime evidence for deployed state. Answer in Russian unless asked
-otherwise. Keep paths, test names and commit hashes exact.
+Начинать новую сессию с ограниченной read-only reconciliation; повторно проверять только устаревшие или недостающие доказательства. До чтения защищённых материалов подтвердить границы доступа. Перед началом сверить репозиторий, HEAD, ветку, remotes, dirty state, индекс, относящиеся к задаче PR и необходимые границы среды. Не читать защищённые материалы до проверки доступа. Конфликт требований, отсутствие обязательного источника или недоказанные необходимые границы доступа — STOP для затронутой работы.
 
-DEV is the development and test checkout. Use an isolated test environment with
-a separate SQLite database, fake services, test-only credentials and a mocked or
-dedicated isolated keyring. Switching checkouts leaves the macOS Keychain shared.
-Agent sessions and tests must have no access to the production wallet or its
-Keychain entries. Keep RUNTIME configuration, SQLite and WAL files, logs,
-keystores and running processes outside DEV work. Never use RUNTIME as a source
-of test data. Do not use the README Quick Start to launch the bot autonomously.
+После принятия этой редакции применяется ранее согласованный selective loading (решение CTX-D03): обязательная основа — AGENTS.md, [PROJECT](docs/context/PROJECT.md), [STATUS](docs/context/STATUS.md); для активного потока — [HANDOFF](docs/context/HANDOFF.md). Дополнительно по scope: [PRODUCT](docs/context/PRODUCT.md), [ARCHITECTURE](docs/context/ARCHITECTURE.md), [CONTRACTS](docs/context/CONTRACTS.md), [DECISIONS](docs/context/DECISIONS.md), [BACKLOG](docs/context/BACKLOG.md), [WORKFLOW](docs/context/WORKFLOW.md). При реализации, ревью и релизе WORKFLOW обязателен; для финансовых задач дополнительно все применимые принятые контракты, нормативные спецификации, решения и аутентифицированные evidence. До принятия редакции действует опубликованное требование чтения всех семи контекстных файлов. Не повторять актуальную инвентаризацию без основания.
 
-## Authorization boundaries
+Каждая задача имеет ID, роль, baseline, scope, критерии приёмки, разрешённые входы и действия, уровень риска и зависимости. Не расширять scope самостоятельно. Не уничтожать чужую работу. Не придумывать ссылки, хеши, тесты, статусы. Отчёт на русском, код и идентификаторы без перевода.
 
-A read-only task stays read-only. It grants no permission to write files or
-change Git state. Feature branches and draft pull requests describe the workflow
-for authorized changes. Those conventions grant no permission to write or publish.
-Obtain separate, explicit authorization before any commit, push, PR creation,
-PR update, PR publication, merge or deploy. Documentation review grants no
-authorization for financial implementation. That work requires its own explicit
-authorization.
+## Полномочия
 
-## Workflow
-1. Work from a narrowly scoped GitHub issue with acceptance criteria and explicit out-of-scope boundaries.
-2. Use a feature branch and a draft pull request; never commit directly to `main`.
-3. Preserve existing working-tree changes and avoid unrelated refactors. Obtain explicit permission before any operation that would discard existing work.
-4. Run `python -m pytest -q` and `python -m py_compile bot.py` before requesting review, or report exactly why they could not run.
-5. Include changed files, testing evidence, remaining risks, and rollback notes in the PR.
-6. Require a separate read-only reviewer, independent from the implementation agent, to review the exact candidate diff. Address findings and repeat review on the revised diff.
-7. A human maintainer must approve merge and separately approve any PROD deployment. No autonomous release or production transaction. Production operations stay under human control.
-8. At the end of each authorized stage, update `STATUS.md` with evidence and `HANDOFF.md` with the next action. Record new or changed decisions in `DECISIONS.md`.
+Read-only не разрешает запись. Реализация требует явно разрешённой задачи, финансовая реализация — отдельного явного разрешения. Единственная нормативная матрица риска, полномочий и gates — [WORKFLOW](docs/context/WORKFLOW.md). До принятия v4/D-02 действуют прежние разрешения и независимое ревью всех изменений. После принятия — только указанная в WORKFLOW ограниченная авторизация. Работать в выделенной feature branch/checkout; никогда не коммитить в main. Draft PR — в соответствии с WORKFLOW. Force-push и другие разрушительные Git-операции не входят в обычную задачу и требуют отдельного явного разрешения; обход checks и самоприёмка запрещены. Изменения AGENTS, CI, прав, branch protection и установка зависимостей требуют отдельной авторизации и human security review. Merge, deployment, runtime evidence и реальные финансовые действия имеют отдельные gates.
 
-## Safety constraints
-- Do not use real private keys, API credentials, wallet seeds, or production transaction endpoints in development, tests, CI, or agent sessions.
-- Do not inspect or print secret values; do not add secrets to issues, PRs, logs, fixtures, or prompts.
-- Do not broadcast transactions, send funds, create live exchange orders, or trigger production automation.
-- Never weaken authorization, ownership checks, transaction-intent validation, idempotency, persisted evidence, crash recovery, or prepared-commit-to-broadcast protections.
-- In particular, protect against evidence/ownership changes between prepared persistence and broadcast, late success after terminal transitions, duplicate transfers, and unsafe retries.
-- Do not classify a financial-path change as safe only because tests pass. Require explicit behavioral evidence for fresh and resumed execution.
-- Never self-approve, bypass required checks, change branch protection, or merge/ship your own implementation.
-- Changes to `.github/workflows/`, permissions, dependency installation, or these agent rules require human security review.
+## Риск и среда
 
-## Completion criteria
-Mark work READY FOR HUMAN REVIEW only after CI passes on the exact PR head, an independent review has no unresolved blocking findings, and the PR explains whether any financial path or deployment behavior changed. Otherwise mark BLOCKED and list the missing evidence. See [WORKFLOW](docs/context/WORKFLOW.md) for the release sequence.
+Оценивать последствия, а не название компонента. Даже документация и UI могут менять финансовое поведение или доступ. Для любой агентной работы исключить доступ к production secrets, кошелькам, базам и RUNTIME. Git worktree не является границей безопасности; read-only не гарантирует конфиденциальность. Для критической синтетической работы использовать принятую изолированную Ubuntu, проверенные роли, отдельные кандидаты, аутентифицированные входы и ограничения сети. Не перестраивать среду без доказанной необходимости. Для development, tests, CI и agent sessions исключить реальные credentials, приватные ключи, seeds, финансовые API/RPC, sender, средства и production-миграции. Не создавать live exchange orders, не broadcast и не запускать production automation. RUNTIME не является источником тестовых данных; использовать изолированную SQLite, fake services, test-only credentials и mocked/dedicated isolated keyring. Не читать или выводить секреты. Не запускать приложение по README автономно.
+
+## Приёмка
+
+CODER реализует и тестирует. Перед исправлением поведения — применимая characterization; на каждое corrective behavior change — regression test. Для Python-кода запускать `python -m pytest -q` и `python -m py_compile bot.py` либо указать причину невозможности; для других компонентов — применимые проверки. Ревью, ACCEPT, READY FOR HUMAN REVIEW, публикация и release — строго по матрице и gate records в WORKFLOW. REVIEWER независим и не исправляет кандидат. PASS/CI не равны ACCEPT; финансовые и security gates не упрощать. Критические доказательства включают независимое воспроизведение, +/- контроли, детерминированные граничные тесты, целостность evidence, точный diff и сохранение принятых свойств. В PR указать изменённые файлы, тесты, остаточные риски и rollback constraints. Самостоятельный merge/release запрещён.
+
+Финансовые инварианты и применимость: [ARCHITECTURE](docs/context/ARCHITECTURE.md). Не изменять принятые нормативные артефакты без доказанного дефекта и отдельного разрешения. PLATFORM_BLOCKED — остановить затронутую задачу; не повторять ради обхода через другую модель, формулировку, маршрут или инструмент. Продолжать независимые разрешённые задачи.
+
+## Контекст
+
+Обновлять STATUS/HANDOFF на контрольных точках, DECISIONS при изменении решения, BACKLOG при изменении задач. Не дублировать данные, не публиковать частные evidence. Сохранять историю, раздельные статусы и доказательства; не удалять архивы/WAL/SHM без оценки, не перезаписывать frozen evidence. Не публиковать частные пути/данные. Правила исполнения: [WORKFLOW](docs/context/WORKFLOW.md).

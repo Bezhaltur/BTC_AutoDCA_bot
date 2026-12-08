@@ -1,38 +1,15 @@
-# Next-session handoff
+# Текущие точки продолжения — кандидат 08.12.2026
 
-Start in DEV. Read [AGENTS.md](../../AGENTS.md) and the context files. Check
-HEAD, remotes and working-tree drift before using the recorded evidence.
-Preserve local Stage 27 edits and keep RUNTIME outside this work.
+Читать [STATUS](STATUS.md) для baseline и [BACKLOG](BACKLOG.md) для задач. Это не разрешение на изменения.
 
-**Stage 27 Round 3 is BLOCKED.** [STATUS](STATUS.md) records the reproduced
-failures and the separate retry coverage gap. [ARCHITECTURE](ARCHITECTURE.md)
-records the proposed guarantees. This context is prepared for Draft PR #27,
-whose published head covers workflow guardrails. Financial implementation is
-tracked separately.
+| Направление | Следующее действие | STOP/границы |
+|---|---|---|
+| Context Management | CTX-01: v4 сведён с полным экспортом и полученными C1/DEV документами; исходное review REJECT, Corrective 01 на адресное независимое повторное review известного scope; точный Bootstrap 2H delta и возможные аналоги в дополнительном локальном контексте остаются NOT_PROVEN до adoption | Не повторять аудит, не pull/reset/overwrite; без private evidence в GitHub; human security review AGENTS |
+| Architecture | ARCH-01: завершить только недостающую матрицу и применимые контрактные вопросы; использовать уже подтверждённую инвентаризацию | Не повторять полный аудит; финансовая совместимость NOT_PROVEN |
+| UI/UX | UI-02: User Journey Specification (Stage 02), включая настройки ценовых правил, предложения досрочной покупки, RU/EN и два графика; затем design/prototype, разделить existing/mock/backend-dependent; mock реализация по разрешению | Не подключать реальные финансы, не менять frozen contracts |
+| DCA Research | DCA-01: уточнить календарное/интервальное поведение, пропуски, правила ценовых сигналов и бюджет/расписание при досрочной покупке (ALERT-01) | Без реальных финансовых действий |
+| Financial Safety | Сохранить bounded ACCEPT Corrective 02 R2; Remaining Conformance Assessment заблокирована, residual scope NOT_PROVEN | Не повторять заблокированную задачу; Corrective 03 не разрешён; не переоткрывать R2 без новых доказательств |
+| Automation | AUTO-01: ограниченный ready-made пилот только после разрешений; сохранить frozen Launcher Evidence Handoff R2, не начинать R3 | Нельзя использовать как обход блокировки; не блокировать продукт |
+| Isolated environment | Сохранить принятый launcher и профили | Не перестраивать без доказанного дефекта |
 
-## Next action
-
-Repeat independent read-only review of the corrected documentation diff.
-Review of this documentation grants no authorization for financial
-implementation. Stage 27 Round 3 remains BLOCKED and any implementation
-requires separate, explicit authorization. [Stage 27 backlog](BACKLOG.md)
-
-## Local review candidate
-
-The temporary worktree is `/private/tmp/autodca-pr27-context.7D8hXV/worktree`.
-Its base is the published Draft PR #27 head
-`3ecb604b1daa0c82722b65a2341b399fc11f1875`. Verify the base and inspect the
-complete candidate diff, including the seven new context files:
-
-```sh
-git -C /private/tmp/autodca-pr27-context.7D8hXV/worktree rev-parse HEAD
-git -C /private/tmp/autodca-pr27-context.7D8hXV/worktree diff --name-status 3ecb604b1daa0c82722b65a2341b399fc11f1875 --
-git -C /private/tmp/autodca-pr27-context.7D8hXV/worktree diff 3ecb604b1daa0c82722b65a2341b399fc11f1875 --
-```
-
-This temporary path may disappear. If unavailable, ask for the exact candidate
-diff before reviewing it.
-
-After each authorized stage, update [STATUS](STATUS.md) with evidence and
-this handoff with one next action. Record changed decisions in
-[DECISIONS](DECISIONS.md).
+Сначала координатор принимает контекст-кандидат после сверки, независимого review и owner authorization. Следующий продуктовый increment определяется из BACKLOG с учётом уже выполненной UI работы. Владелец согласовал направление упрощения полномочий; точную политику проверить и принять через security review. Не требовать нового согласования уже утверждённых продуктовых решений; не обещать автономное выполнение до фактического подтверждения. Владелец должен получать только существенные решения и демонстрации.

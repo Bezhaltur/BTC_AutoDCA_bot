@@ -1,28 +1,9 @@
-# Project brief
+# AutoDCA — проект
 
-AutoDCA is a Telegram bot for recurring BTC purchases funded with USDT through
-FixedFloat. Plans use intervals of 12, 24, 168 or 720 hours. Arbitrum, BSC and
-Polygon are configured in source. Live provider availability is a separate check.
-The execution scope includes scheduling, persisted confirmations, FixedFloat
-order creation, manual funding, automatic transfers and recovery.
-[Plan intervals](../../bot.py#L8335) · [Network configuration](../../networks.py)
+AutoDCA — публичное open-source self-hosted приложение для регулярной покупки и накопления BTC за USDT. Владелец контролирует установку и средства. Первый релиз: FixedFloat, Telegram Mini App как основной интерфейс управления, бот как канал уведомлений и быстрых действий. Полный scope: [PRODUCT](PRODUCT.md); утверждённые решения: [DECISIONS](DECISIONS.md).
 
-## Repository and deployment roles
+GitHub: https://github.com/Bezhaltur/BTC_AutoDCA_bot — опубликованный baseline, а не доказательство deployment. DEV и RUNTIME — разные репозитории. DEV содержит разработку и тесты; RUNTIME — отдельно управляемый запуск через launchd. Keychain macOS общий. Для синтетических критических задач имеется принятая изолированная Ubuntu autodca-synthetic с отдельными профилями CODER и REVIEWER. Использовать актуальный авторизованный inventory среды; частные пути и evidence не публиковать.
 
-| Surface | Role |
-| --- | --- |
-| DEV, `~/Projects/Bitcoin-AutoDCA-Bot` | Development, tests and project documentation. Its working tree may contain uncommitted work. |
-| [GitHub main](https://github.com/Bezhaltur/BTC_AutoDCA_bot/tree/main) | The merged-code baseline. DEV and RUNTIME use `Bezhaltur/BTC_AutoDCA_bot` as `origin`. The older clone URL in the README is historical. |
-| RUNTIME, `~/Development/Auto_DCA_bot-main` | Separately operated release checkout. Its local configuration, live SQLite, logs, keystores and process belong to the running instance. |
+Первый релиз для владельца не отменяет долгосрочную возможность публичного сервиса; она не входит в текущие полномочия или scope. Приоритет — готовые пользовательские функции и устранение существенных дефектов. Финансовая разработка, UI/UX, стратегии и автоматизация могут идти параллельно при соблюдении контрактов и разрешений. Автоматизация — средство, а не отдельный продукт. Не считать Stage 27 мерой готовности всего приложения.
 
-DEV tests use isolated SQLite, fake services, test-only credentials and a
-mocked or dedicated isolated keyring. The two checkouts currently use the same
-Keychain service namespace in code. Switching checkouts leaves the macOS
-Keychain shared. Agent sessions and tests must have no access to the production
-wallet or its Keychain entries. [Operating rules](../../AGENTS.md) ·
-[Current evidence](STATUS.md)
-
-## Product direction
-
-Close execution, recovery and financial-safety blockers before expanding the
-Telegram interface. Product ideas are tracked separately in [BACKLOG](BACKLOG.md).
+Операционные правила: [AGENTS](../../AGENTS.md). Состояние: [STATUS](STATUS.md). Задачи: [BACKLOG](BACKLOG.md).
