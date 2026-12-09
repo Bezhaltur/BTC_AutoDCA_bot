@@ -4,7 +4,7 @@
 
 | ID | Задача и результат | Зависимости / критерий | Роль |
 |---|---|---|---|
-| CTX-01 | Один контекст v4: C1 и восемь локальных документов сверены; review исходного v4 REJECT; Corrective 01 и независимое повторное review известного scope, Bootstrap 2H delta или отдельное разрешённое разрешение конфликта до замены политики | Не повторять общую инвентаризацию; сохранить локальные решения; independent review + human security review AGENTS/полномочий, owner acceptance | Coordinator, Analyst, Reviewer |
+| CTX-01 | Документация v4 / Corrective 01 принята, PR #30 MERGED; закрыть активацию D-02 и синхронизацию рабочих контекстов | Не повторять полное review; Bootstrap 2H отозван. Gate активации в AGENTS/DECISIONS; после него проверить ChatGPT и применимый DEV/рабочий checkout, сохранить dirty state | Coordinator, Owner, Reviewer |
 | ARCH-01 | Карта функций и минимальные контракты | P-01…15 покрыты; текущие vs целевые свойства; финансовая совместимость явно подтверждена или NOT_PROVEN | Architect |
 | UI-02 | User Journey Specification → information architecture → design/prototype → разрешённая mock реализация | Утверждённое разделение UI, референс как guidance, existing/mock/backend-dependent сценарии; без финансового backend | Designer, Coder, QA |
 | HOST-01 | Выбор модели self-hosted Mini App | Проверка доступа с телефона, HTTPS, identity, trust и сложности установки; без реальных секретов | Architect |
