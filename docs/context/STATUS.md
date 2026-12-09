@@ -1,17 +1,17 @@
-# Состояние проекта — 2026-12-08
+# Состояние проекта — 2026-12-08 (сверка CTX-01 2026-12-10)
 
-Кандидат сводки: GitHub непосредственно проверен при подготовке исходного кандидата 08.12.2026; corrective review не проверял внешний GitHub; DEV и частные артефакты — по предоставленным отчётам, не повторно проверены. Не смешивать состояние разработки, merge, deployment и runtime.
+Историческая основа сводки: GitHub непосредственно проверен при подготовке исходного кандидата 08.12.2026; corrective review не проверял внешний GitHub; DEV и частные артефакты — по предоставленным отчётам, не повторно проверены. Не смешивать состояние разработки, merge, deployment и runtime.
 
 ## Baselines
 
 | Поверхность | Состояние | Доказательство |
 |---|---|---|
-| GitHub main | `cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0` | [main](https://github.com/Bezhaltur/BTC_AutoDCA_bot/commit/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0), [CI success](https://github.com/Bezhaltur/BTC_AutoDCA_bot/actions/runs/47182069911) |
-| PR #27 / #29 | MERGED | [#27](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/27), [#29](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/29) |
-| DEV | Отчёт Alignment 01: HEAD `25a50ac10b23742e202b543db893b3056a92b038`, dirty, отстаёт на 7 коммитов | [Сравнение GitHub](https://github.com/Bezhaltur/BTC_AutoDCA_bot/compare/25a50ac10b23742e202b543db893b3056a92b038...cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0); 12 добавленных файлов документации/автоматизации, нет изменений кода бота между SHA |
+| GitHub main (проверен 10.12.2026 до изменения активации) | `139cc152a31b8b40adb807427b8d2cb90190a7b1` | [PR #30](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/30); 10/10 blobs совпали с exact head, CI head 3/3 и merge 2/2 SUCCESS |
+| PR #27 / #29 / #30 | MERGED | [#27](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/27), [#29](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/29), [#30](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/30) |
+| DEV | Отчёт Alignment 01: HEAD `25a50ac10b23742e202b543db893b3056a92b038`, dirty, отставал на 7 коммитов относительно исторического baseline `cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0`; текущее состояние не проверено | [Сравнение GitHub](https://github.com/Bezhaltur/BTC_AutoDCA_bot/compare/25a50ac10b23742e202b543db893b3056a92b038...cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0); 12 добавленных файлов документации/автоматизации, нет изменений кода бота между SHA |
 | RUNTIME | Текущие disk HEAD, загруженный код и behavior NOT_PROVEN | Исторические сведения в [STATUS 06.11](https://github.com/Bezhaltur/BTC_AutoDCA_bot/blob/cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0/docs/context/STATUS.md) |
 
-DEV содержит локальные финансовые изменения, `AGENTS.md`, `docs/` и `autodca-codex-context/` по отчёту; восемь локальных документов из ограниченного экспорта 08.12 прочитаны; побайтно совпадают с восемью сохранёнными исходными файлами C1. Содержимое прочих локальных материалов, включая `autodca-codex-context/`, не установлено. Второй worktree имеет недоступную Git-привязку. Не делать pull/reset/clean или перезаписывать файлы до согласования. Контекст GitHub последний раз менялся 06.11.2026 ([commit](https://github.com/Bezhaltur/BTC_AutoDCA_bot/commit/8ad07f1da79072c6b821f9c002ccdb1a64831d51)).
+DEV содержит локальные финансовые изменения, `AGENTS.md`, `docs/` и `autodca-codex-context/` по отчёту; восемь локальных документов из ограниченного экспорта 08.12 прочитаны; побайтно совпадают с восемью сохранёнными исходными файлами C1. Содержимое прочих локальных материалов, включая `autodca-codex-context/`, не установлено. Второй worktree имеет недоступную Git-привязку. Не делать pull/reset/clean или перезаписывать файлы до согласования. Контекст GitHub после исторической редакции 06.11 обновлён PR #30.
 
 ## Направления
 
@@ -24,7 +24,7 @@ DEV содержит локальные финансовые изменения,
 | Financial Safety Stage 27 Round 3 | BLOCKED | Remaining assessment — PLATFORM_BLOCKED; общий этап и production не приняты. Детализация ниже. |
 | Context Management Candidate 1 | READY_FOR_INDEPENDENT_REVIEW / PLATFORM_BLOCKED (reported) | Подготовлен в отдельном checkout по отчёту CODER; reviewer остановился до чтения из-за Mac sandbox, не подтверждён технический дефект документации. Не REJECT и не ACCEPT; полный diff и восемь файлов теперь получены; SHA-256 всех восьми файлов и ранее зафиксированные pins diff/manifest совпали. Это проверка идентичности, не независимое ревью C1. |
 | Context Management Candidate 2 | PROPOSED ONLY | Не создан; отдельную параллельную редакцию не развивать. |
-| Context v4 | REVIEW REJECT / CORRECTIVE 01 PENDING REVIEW / NOT ACCEPTED | Сведены доступные источники и добавлены согласованные P-14/P-15 и направление упрощения; локальные восемь документов и C1 сверены; точный Bootstrap 2H delta остаётся NOT_PROVEN. Полученный Automation AGENTS совпадает с опубликованным PR27; не считать неизвестную поправку отменённой. Независимое ревью известного scope возможно, окончательная замена политики остаётся gated. |
+| Context v4 | DOCUMENTATION ACCEPTED / MERGED | Corrective 01: PASS_KNOWN_SCOPE, все 15 замечаний закрыты, D-02 и отзыв Bootstrap 2H утверждены владельцем (PR #30). Human Security Review v4 — APPROVED и активация разрешена владельцем 10.12; вступление в силу определяется AGENTS/DECISIONS и PR активации. ChatGPT/DEV sync NOT_VERIFIED. |
 | UI Stage 01 | ACCEPT (исследовательский отчёт координатором) | Не независимая приёмка реализации |
 | UI Stage 01.5 | Частичное определение; 9 продуктовых решений позднее утверждены | Сверить scope с существующими UI-артефактами |
 | UI Stage 02 | NEXT — User Journey Specification | Сначала сценарии, затем information architecture/design/prototype; mock/synthetic реализация по отдельному разрешению и изоляции. Dedicated branch, implementation и integration не подтверждены. |
