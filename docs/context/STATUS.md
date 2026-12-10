@@ -1,4 +1,4 @@
-# Состояние проекта — 2026-12-08 (сверка CTX-01 2026-12-10)
+# Состояние проекта — 10.12.2026
 
 Историческая основа сводки: GitHub непосредственно проверен при подготовке исходного кандидата 08.12.2026; corrective review не проверял внешний GitHub; DEV и частные артефакты — по предоставленным отчётам, не повторно проверены. Не смешивать состояние разработки, merge, deployment и runtime.
 
@@ -6,6 +6,7 @@
 
 | Поверхность | Состояние | Доказательство |
 |---|---|---|
+| Публичный baseline после активации | `b55f1f89e9d2be124bde7184473541325f8612d2` | [PR #32](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/32) MERGED по подтверждению владельца |
 | GitHub main (проверен 10.12.2026 до изменения активации) | `139cc152a31b8b40adb807427b8d2cb90190a7b1` | [PR #30](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/30); 10/10 blobs совпали с exact head, CI head 3/3 и merge 2/2 SUCCESS |
 | PR #27 / #29 / #30 | MERGED | [#27](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/27), [#29](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/29), [#30](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/30) |
 | DEV | Отчёт Alignment 01: HEAD `25a50ac10b23742e202b543db893b3056a92b038`, dirty, отставал на 7 коммитов относительно исторического baseline `cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0`; текущее состояние не проверено | [Сравнение GitHub](https://github.com/Bezhaltur/BTC_AutoDCA_bot/compare/25a50ac10b23742e202b543db893b3056a92b038...cc0f810bbc8820be9afe0e3ab3b90bf8bf5b21a0); 12 добавленных файлов документации/автоматизации, нет изменений кода бота между SHA |
@@ -24,7 +25,7 @@ DEV содержит локальные финансовые изменения,
 | Financial Safety Stage 27 Round 3 | BLOCKED | Remaining assessment — PLATFORM_BLOCKED; общий этап и production не приняты. Детализация ниже. |
 | Context Management Candidate 1 | READY_FOR_INDEPENDENT_REVIEW / PLATFORM_BLOCKED (reported) | Подготовлен в отдельном checkout по отчёту CODER; reviewer остановился до чтения из-за Mac sandbox, не подтверждён технический дефект документации. Не REJECT и не ACCEPT; полный diff и восемь файлов теперь получены; SHA-256 всех восьми файлов и ранее зафиксированные pins diff/manifest совпали. Это проверка идентичности, не независимое ревью C1. |
 | Context Management Candidate 2 | PROPOSED ONLY | Не создан; отдельную параллельную редакцию не развивать. |
-| Context v4 | DOCUMENTATION ACCEPTED / MERGED | Corrective 01: PASS_KNOWN_SCOPE, все 15 замечаний закрыты, D-02 и отзыв Bootstrap 2H утверждены владельцем (PR #30). Human Security Review v4 — APPROVED и активация разрешена владельцем 10.12; вступление в силу определяется AGENTS/DECISIONS и PR активации. ChatGPT/DEV sync NOT_VERIFIED. |
+| Context v4/D-02 | ACTIVE | Принятая в PR #30 редакция активирована после merge PR #32. Инструкции ChatGPT действуют. Синхронизация DEV и состояние RUNTIME — NOT_VERIFIED. |
 | UI Stage 01 | ACCEPT (исследовательский отчёт координатором) | Не независимая приёмка реализации |
 | UI Stage 01.5 | Частичное определение; 9 продуктовых решений позднее утверждены | Сверить scope с существующими UI-артефактами |
 | UI Stage 02 | NEXT — User Journey Specification | Сначала сценарии, затем information architecture/design/prototype; mock/synthetic реализация по отдельному разрешению и изоляции. Dedicated branch, implementation и integration не подтверждены. |
@@ -36,6 +37,24 @@ DEV содержит локальные финансовые изменения,
 | Ready-made orchestration | NOT_PROVEN | Cezar кандидат; несовместимости/риски в WORKFLOW |
 | DCA Research | Независимое направление | Результат исследований не подтверждён; уточнить требования календаря |
 | Release | NO-GO | Не доказана готовность финансовой интеграции |
+
+## AUTO-01 на 10.12.2026
+
+По подтверждению владельца, локальные принятые коммиты проверены.
+
+| Этап | Результат | Область и проверки |
+|---|---|---|
+| A | ACCEPT | Локальная демонстрация оркестрации |
+| B | ACCEPT | Демонстрация независимого ревью |
+| C | PARTIAL | Передача доверенной задачи |
+| ENV | ACCEPT_LIMITED_SCOPE | Только нефинансовая синтетическая автоматизация |
+| C2 Synthetic | ACCEPT_SYNTHETIC_SCOPE | Синтетический сценарий |
+| C2 Live | ACCEPT_OFFLINE_SCOPE | QA владельца 18/18, независимый PASS_KNOWN_SCOPE |
+| D Corrective 01 | ACCEPT_OFFLINE_SCOPE | QA владельца 29/29, независимый PASS_KNOWN_SCOPE, 26 PASS / 3 SKIP плюс 28 отрицательных контролей. Human Security Review — APPROVED |
+| E-01 | Разрешена подготовка кандидата | Публикация и CI ещё не продемонстрированы |
+| F | Ожидает демонстрации | Сквозной сценарий |
+
+Полномочия требуют явной авторизации. Результаты не подтверждают аутентификацию исполнителей ролей, безопасность среды вне проверенных условий, однократное исполнение внешних действий (exactly-once) или сохранность данных при физическом отключении питания.
 
 ## Финансовая детализация (handoff 04.12; не новая приёмка)
 
