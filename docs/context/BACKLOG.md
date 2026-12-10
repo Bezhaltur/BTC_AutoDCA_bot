@@ -13,7 +13,9 @@
 | APP-01 | Общие операции управления планами | PLAN, AUTH, IDENTITY; версия, pause/edit/delete; интеграция с финансовой частью только после разрешения | Coder, Reviewer |
 | ACC-01 | Модель истории и аналитики | ACCOUNTING, MARKET; источники затрат/fees, неполные данные, корректная миграция, без дублирования credit; mock-работа независима | Architect, Coder, QA |
 | FIN-27 | Stage 27: сохранить принятый Corrective 02 R2 и остановленную Remaining Conformance Assessment | Не возобновлять заблокированное; S4 V1/R1 original и residual scope не восстановлены; Corrective 03 не разрешён; operational activation отдельно | Financial Coder/Reviewer |
-| AUTO-01 | Готовый агентный workflow | Один разрешённый нефинансовый pilot, Plus, нет API-расходов, tests/review/human gate, без запрещённых действий. Не блокирует UI | Automation specialist |
+| AUTO-01 | Готовый агентный workflow — ACCEPT_LIMITED_SCOPE (см. STATUS) | E/F и локальные демонстрации зафиксированы; полная автономность не подтверждена. Не блокирует UI | Automation specialist |
+| AUTO-WF-01 | Локальный шаблон LOW-risk — ACCEPT_LIMITED_SCOPE | Только разрешённые нефинансовые синтетические задачи, применимые тесты и advisory review, ручной ACCEPT/owner gate. Перенос в другой проект и допуск новых входов по отдельной задаче; обязательное независимое ревью вне этого шаблона | Coordinator, Coder |
+| AUTO-MGR-01 | Manager — BLOCKED_COMPATIBILITY | Cezar PR #2740: дождаться принятого исправления, проверить точную сборку, повторить ограниченную проверку совместимости; не менять защиту. Не блокирует независимую разработку | Automation specialist |
 | INT-01 | Интеграция вертикального среза | Общие контракты и независимо принятые кандидаты; synthetic end-to-end от плана до истории | QA/Integration |
 | REL-01 | Первый полноценный релиз | P-01…15, финансовая приёмка, CI, установка, миграция, пользовательская проверка, разрешённые merge/deployment/runtime verification | Coordinator, Owner |
 

@@ -6,6 +6,7 @@
 
 | Поверхность | Состояние | Доказательство |
 |---|---|---|
+| GitHub main (сверен 10.12.2026) | `a7fa03a99e9f6ae86bcb3d7cc0409fb391d64d65` | [PR #33](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/33) MERGED; CI head/main SUCCESS; не deployment |
 | Публичный baseline после активации | `b55f1f89e9d2be124bde7184473541325f8612d2` | [PR #32](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/32) MERGED по подтверждению владельца |
 | GitHub main (проверен 10.12.2026 до изменения активации) | `139cc152a31b8b40adb807427b8d2cb90190a7b1` | [PR #30](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/30); 10/10 blobs совпали с exact head, CI head 3/3 и merge 2/2 SUCCESS |
 | PR #27 / #29 / #30 | MERGED | [#27](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/27), [#29](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/29), [#30](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/30) |
@@ -34,7 +35,7 @@ DEV содержит локальные финансовые изменения,
 | Automation Live A Corrective01 | display-only ACCEPT по handoff | Не полномочия исполнения |
 | Launcher Evidence Handoff R2 | PLATFORM_BLOCKED, FROZEN | CODER 34/34 и 17/17 controls; REVIEWER подтвердил 14 файлов и 3 patches, прерван; ACCEPT не выдан, installation NO-GO, archive NOT_PROVEN |
 | GitHub keyless pilot | MERGED | PR #29; CI main PASS. Hosted dispatch/negative-control verification, итоговая acceptance и human security review NOT_PROVEN; не фактическая оркестрация Codex. |
-| Ready-made orchestration | NOT_PROVEN | Cezar кандидат; несовместимости/риски в WORKFLOW |
+| Ready-made orchestration | ACCEPT_LIMITED_SCOPE | Локальный нефинансовый цикл подтверждён; AUTO-WF-01 — ограниченный синтетический ACCEPT. Manager и технически изолированное ревью в новом Workflow не готовы. |
 | DCA Research | Независимое направление | Результат исследований не подтверждён; уточнить требования календаря |
 | Release | NO-GO | Не доказана готовность финансовой интеграции |
 
@@ -51,10 +52,17 @@ DEV содержит локальные финансовые изменения,
 | C2 Synthetic | ACCEPT_SYNTHETIC_SCOPE | Синтетический сценарий |
 | C2 Live | ACCEPT_OFFLINE_SCOPE | QA владельца 18/18, независимый PASS_KNOWN_SCOPE |
 | D Corrective 01 | ACCEPT_OFFLINE_SCOPE | QA владельца 29/29, независимый PASS_KNOWN_SCOPE, 26 PASS / 3 SKIP плюс 28 отрицательных контролей. Human Security Review — APPROVED |
-| E-01 | Разрешена подготовка кандидата | Публикация и CI ещё не продемонстрированы |
-| F | Ожидает демонстрации | Сквозной сценарий |
+| E-01 | ACCEPT / MERGED | Документационный кандидат PR #33; [CI exact head](https://github.com/Bezhaltur/BTC_AutoDCA_bot/actions/runs/48614898775) и [CI main](https://github.com/Bezhaltur/BTC_AutoDCA_bot/actions/runs/48618227729) SUCCESS. Без deployment. |
+| F | ACCEPT_LIMITED_SCOPE | По отчёту владельца: F02_VERIFICATION=PASS; проверены candidate chain, receipts, publication chain, CI exact head и integrated evidence. Не доказательство автономного сквозного исполнения. |
 
 Полномочия требуют явной авторизации. Результаты не подтверждают аутентификацию исполнителей ролей, безопасность среды вне проверенных условий, однократное исполнение внешних действий (exactly-once) или сохранность данных при физическом отключении питания.
+
+## AUTO-WF-01 — локальный Workflow, 10.12.2026
+
+- Cezar `0.21.0-nightly.20261210.147`, Codex 0.175.0, через ChatGPT. По отчётам владельца новая версия установлена рядом с 0.20.0; сохранены параметры безопасности, loopback bind и резервная копия. Откат не испытан. Применимость ENV ограничена нефинансовой синтетикой; обновление не является новой полной приёмкой среды.
+- Исходный `autodca-development-pilot` завершился на обеих версиях Cezar. Новый `autodca-low-risk` валидирован UI; симуляции успешного исправления и остановки при исчерпании одного исправления завершились соответственно success и failed, по 9 шагов. Реальный AUTO-WF-01: CODER, проверка diff (exit 0), отдельная сессия предварительного REVIEWER, проверка точного содержимого и неизменности HEAD по отчёту, coordinator ACCEPT_LIMITED_SCOPE и owner gate Approve; статус Done подтверждён в UI. Публикации нет. Реальный corrective path не испытан.
+- Шаблон только для явно разрешённых LOW-risk задач на принятых синтетических входах, не требующих обязательного независимого ревью. Техническая read-only изоляция REVIEWER не подтверждена; журнал передачи EROFS. Применимые тесты задаются в задаче, встроенная проверка diff не заменяет тесты. Результаты и candidate identity проверяются перед ACCEPT; private evidence остаётся вне GitHub.
+- Manager: BLOCKED_COMPATIBILITY, не cyber PLATFORM_BLOCKED. В 0.20.0 обращения к API завершались fetch failed. В Nightly исправления #2458/#2460 включены, но Codex restricted preflight останавливается на daemon_updates до старта модели. [PR Cezar #2740](https://github.com/open-mercato/cezar/pull/2740) открыт при проверке 10.12.2026; оценить принятое upstream исправление перед повтором. Не ослаблять защиту, не обходить проверку. Полная автономность не подтверждена.
 
 ## Финансовая детализация (handoff 04.12; не новая приёмка)
 
