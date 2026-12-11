@@ -22,7 +22,8 @@ DEV содержит локальные финансовые изменения,
 | Направление | Статус | Граница доказательства / следующий шаг |
 |---|---|---|
 | Product Definition | 9 решений APPROVED | DECISIONS; детальные критерии PRODUCT — кандидат |
-| Architecture Alignment 01 | PARTIAL | Агент остановился: локальная среда не гарантирует конфиденциальность; итоговая совместимость NOT_PROVEN. Это не cyber platform block. |
+| Architecture Alignment 01 | PARTIAL (исторический результат) | Агент остановился: локальная среда не гарантирует конфиденциальность; итоговая совместимость NOT_PROVEN. Это не cyber platform block. |
+| ARCH-01 (11.12.2026) | Architecture direction APPROVED / product map prepared | A–D утверждены владельцем; P-01…15 сопоставлены по опубликованному контексту на `8c265c9f1eabbc564e1d7bc855d0e50e6ae5023e`. Финансовая совместимость NOT_PROVEN; повтор заблокированных проверок не разрешён. Следующий продуктовый increment — UI-02. |
 | Financial Safety Stage 27 Round 3 | BLOCKED | Remaining assessment — PLATFORM_BLOCKED; общий этап и production не приняты. Детализация ниже. |
 | Context Management Candidate 1 | READY_FOR_INDEPENDENT_REVIEW / PLATFORM_BLOCKED (reported) | Подготовлен в отдельном checkout по отчёту CODER; reviewer остановился до чтения из-за Mac sandbox, не подтверждён технический дефект документации. Не REJECT и не ACCEPT; полный diff и восемь файлов теперь получены; SHA-256 всех восьми файлов и ранее зафиксированные pins diff/manifest совпали. Это проверка идентичности, не независимое ревью C1. |
 | Context Management Candidate 2 | PROPOSED ONLY | Не создан; отдельную параллельную редакцию не развивать. |
