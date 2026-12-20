@@ -4,6 +4,8 @@
 
 **CTX-02 · Передача по направлениям.** При следующем задании загрузить [правила покупки](PURCHASE_LIFECYCLE.md), [матрицу](PURCHASE_SCENARIOS.md) и [план INT-01](BACKLOG.md). В задании указывать затронутые номера сценариев и контрольные примеры. История отдельных чатов автоматически не обновляется.
 
+**CTX-02 Corrective 01.** Проверить B-01, B-02 и N-01–N-03 на исправленном кандидате [PR #37](https://github.com/Bezhaltur/BTC_AutoDCA_bot/pull/37). Перед реализацией последовательных обменов закрыть вопрос допуска FixedFloat в [PROVIDER/LIFECYCLE](CONTRACTS.md).
+
 | Направление | Следующее действие | STOP/границы |
 |---|---|---|
 | Context Management | v4/D-02 ACTIVE после merge PR #32, инструкции ChatGPT действуют. Сверить синхронизацию DEV при разрешённом доступе | DEV sync и RUNTIME — NOT_VERIFIED |
