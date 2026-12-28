@@ -1,6 +1,6 @@
 # AutoDCA — проект
 
-AutoDCA — публичное open-source self-hosted приложение для регулярной покупки и накопления BTC за USDT. Владелец контролирует установку и средства. Первый релиз: FixedFloat, Telegram Mini App как основной интерфейс управления, бот как канал уведомлений и быстрых действий. Полный scope: [PRODUCT](PRODUCT.md); утверждённые решения: [DECISIONS](DECISIONS.md).
+AutoDCA — публичное open-source self-hosted приложение для регулярной покупки и накопления BTC за USDT. Владелец контролирует установку и средства. Первый релиз: FixedFloat, Telegram Mini App как основной интерфейс управления, бот как канал уведомлений и переходов на конкретные экраны Mini App; решения по покупкам и планам только в Mini App (CTX-04). Полный scope: [PRODUCT](PRODUCT.md); утверждённые решения: [DECISIONS](DECISIONS.md).
 
 GitHub: https://github.com/Bezhaltur/BTC_AutoDCA_bot — опубликованный baseline, а не доказательство deployment. DEV и RUNTIME — разные репозитории. DEV содержит разработку и тесты; RUNTIME — отдельно управляемый запуск через launchd. Keychain macOS общий. Для синтетических критических задач имеется принятая изолированная Ubuntu autodca-synthetic с отдельными профилями CODER и REVIEWER. Использовать актуальный авторизованный inventory среды; частные пути и evidence не публиковать.
 
